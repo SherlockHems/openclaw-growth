@@ -1,0 +1,39 @@
+{
+  "_comment": "Growth Engine cron jobs — 添加到 ~/.openclaw/cron/jobs.json 的 jobs 数组中",
+  "_usage": "openclaw cron add --json < this-file  或手动复制到 jobs.json",
+
+  "jobs": [
+    {
+      "id": "growth-sweep",
+      "name": "Growth L0 Sweep",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "payload": {
+        "kind": "exec",
+        "command": "~/.openclaw/growth/growth-engine.sh sweep --limit 20",
+        "timeoutSeconds": 1800
+      },
+      "_description": "每天凌晨 3 点扫描未消化的 session，每次最多处理 20 个"
+    },
+    {
+      "id": "growth-cascade",
+      "name": "Growth Cascade Check",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "payload": {
+        "kind": "exec",
+        "command": "~/.openclaw/growth/growth-engine.sh cascade",
+        "timeoutSeconds": 3600
+      },
+      "_description": "每天早上 6 点检查级联触发条件，自动运行需要的层级"
+    }
+  ]
+}
